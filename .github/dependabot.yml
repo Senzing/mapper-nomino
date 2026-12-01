@@ -20,5 +20,10 @@ updates:
     cooldown:
       default-days: 21
     directory: "/"
+    ignore:
+      # sphinx-toolbox (<=4.4.0) requires sphinx-autodoc-typehints<3.6.0.
+      # Remove once sphinx-toolbox lifts that cap.
+      - dependency-name: "sphinx-autodoc-typehints"
+        versions: [">=3.6.0"]
     schedule:
       interval: "daily"
